@@ -14,6 +14,7 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
+import Image from "next/image";
 
 import { useLanguage } from "@/components/language-context";
 import { translations } from "@/data/translations";
@@ -92,8 +93,21 @@ export default function HomePage() {
               </div>
 
               <div className="relative overflow-hidden rounded-[1.5rem] border border-amber-500/20 bg-gradient-to-br from-amber-100/10 via-slate-900 to-slate-950 p-5">
-                <div className="mx-auto flex h-40 w-40 items-center justify-center rounded-full border border-amber-300/30 bg-[radial-gradient(circle,_rgba(250,204,21,0.24),rgba(15,23,42,0.2)_48%,rgba(15,23,42,0.8)_100%)] shadow-[inset_0_0_20px_rgba(251,191,36,0.15)]">
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full border border-amber-200/40 text-3xl text-amber-200">ॐ</div>
+                <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-[1.25rem] border border-amber-300/30 bg-amber-950/20 shadow-[inset_0_0_20px_rgba(251,191,36,0.12)]">
+                  <Image
+                    src="/guruji.jpg"
+                    alt="Sri Vinjamuri Rajendra Prasad garu"
+                    width={900}
+                    height={1050}
+                    priority
+                    className="h-[320px] w-full object-cover object-top sm:h-[360px]"
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/85 to-transparent px-5 pb-4 pt-12 text-center">
+                    <p className="font-['Cinzel'] text-lg font-semibold text-amber-200">
+                      Sri Vinjamuri Rajendra Prasad Garu
+                    </p>
+                  </div>
                 </div>
                 <div className="mt-5 space-y-4">
                   <div className="rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
@@ -288,21 +302,13 @@ export default function HomePage() {
         )}
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-px border-t border-amber-500/30 bg-slate-950 p-2 shadow-[0_-8px_30px_rgba(15,23,42,0.25)] sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-1 border-t border-amber-500/30 bg-slate-950 p-2 shadow-[0_-8px_30px_rgba(15,23,42,0.25)] sm:hidden">
         <a
           href="tel:+919704527404"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-l-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 text-center text-sm font-bold text-slate-950"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 text-center text-sm font-bold text-slate-950"
         >
           <Phone className="h-4 w-4" />
           {language === "te" ? "గురువును కాల్ చేయండి" : "Call Guruji Now"}
-        </a>
-        <a
-          href={buildWhatsAppUrl("Namaskaram Guruji, I would like to discuss my problem.")}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-r-xl bg-emerald-500 px-3 text-center text-sm font-bold text-white"
-        >
-          {copy.buttons.whatsappNow}
         </a>
       </div>
     </div>

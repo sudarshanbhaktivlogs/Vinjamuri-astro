@@ -2,16 +2,10 @@
 
 import { ExternalLink, PlayCircle } from "lucide-react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 import { translations } from "@/data/translations";
 import { useLanguage } from "@/components/language-context";
-
-const videoEmbeds = [
-  "https://www.youtube.com/embed/7S6J1vrh1fU?si=1n4G8OQWJBu0kXqN",
-  "https://www.youtube.com/embed/3j2v5wMOVxE?si=V71l3IwahJ5FFX8u",
-  "https://www.youtube.com/embed/dQw4w9WgXcQ?si=5k4qN3N5A3TK5g7r",
-  "https://www.youtube.com/embed/ScMzIvxBSi4?si=1lP5j1g5Z3sS1mN5",
-] as const;
 
 export default function AboutPage() {
   const { language } = useLanguage();
@@ -23,9 +17,27 @@ export default function AboutPage() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45 }}
-        className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]"
+        className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]"
       >
         <div>
+          <div className="mb-5 flex justify-center lg:justify-start">
+            <div className="relative w-full max-w-[280px] overflow-hidden rounded-[1.5rem] border border-amber-500/25 bg-slate-950 p-2 shadow-[0_20px_45px_rgba(15,23,42,0.18)]">
+              <Image
+                src="/guruji.jpg"
+                alt="Sri Vinjamuri Rajendra Prasad garu"
+                width={900}
+                height={1050}
+                priority
+                className="h-[280px] w-full rounded-[1.15rem] object-cover object-top sm:h-[300px]"
+                sizes="(max-width: 1024px) 100vw, 360px"
+              />
+              <div className="absolute inset-x-2 bottom-2 rounded-b-[1.5rem] bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent px-4 pb-3 pt-10 text-center">
+                <p className="font-['Cinzel'] text-sm font-semibold text-amber-200">
+                  Sri Vinjamuri Rajendra Prasad Garu
+                </p>
+              </div>
+            </div>
+          </div>
           <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-xs uppercase tracking-[0.2em] text-amber-700">
             <PlayCircle className="h-3.5 w-3.5" />
             {copy.about.eyebrow}
@@ -36,7 +48,7 @@ export default function AboutPage() {
           <p className="mt-4 text-base leading-8 text-slate-700">{copy.about.bioTwo}</p>
         </div>
 
-        <div className="rounded-3xl border border-amber-500/20 bg-gradient-to-br from-slate-900 to-slate-950 p-8">
+        <div className="rounded-3xl border border-amber-500/20 bg-gradient-to-br from-slate-900 to-slate-950 p-8 lg:self-start lg:h-fit">
           <p className="font-['Cinzel'] text-2xl text-amber-300">{copy.about.legacyTitle}</p>
           <ul className="mt-6 space-y-4 text-slate-300">
             {copy.about.legacyList.map((item) => (
@@ -64,7 +76,7 @@ export default function AboutPage() {
             target="_blank"
             rel="noreferrer"
             aria-label="Open Sudarshan Bhakti Vlogs YouTube channel"
-            className="group flex h-44 items-center justify-center rounded-2xl border border-red-500/25 bg-gradient-to-br from-red-600/30 via-slate-900 to-amber-500/10 outline-none transition duration-300 hover:-translate-y-1 hover:border-red-400/60 hover:shadow-[0_12px_35px_rgba(220,38,38,0.18)] focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            className="group flex h-44 items-center justify-center rounded-2xl border border-red-500/25 bg-gradient-to-br from-red-600/30 via-slate-900 to-amber-500/10 outline-none transition duration-300 hover:-translate-y-1 hover:border-red-400/60 hover:shadow-[0_12px_35px_rgba(220,38,38,0.18)] focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 md:h-32"
           >
             <div className="text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-white shadow-[0_12px_30px_rgba(220,38,38,0.35)] transition duration-300 group-hover:scale-110">
@@ -103,22 +115,18 @@ export default function AboutPage() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {copy.about.videos.map((video, index) => (
+          {copy.about.videos.map((video) => (
             <div key={video.title} className="overflow-hidden rounded-3xl border border-amber-500/20 bg-slate-900/70">
-              <div className="relative aspect-video w-full overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(168,85,247,0.35),rgba(2,6,23,0.95)_45%,rgba(2,6,23,1)_100%)]">
-                <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(15,23,42,0.15),rgba(15,23,42,0.75))]" />
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-slate-200">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/25 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-slate-200">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-                    YouTube
-                  </div>
-                  <p className="text-xl font-medium text-white">
-                    {language === "te" ? "వీడియో అందుబాటులో లేదు" : "Video unavailable"}
-                  </p>
-                  <p className="text-sm text-slate-300">
-                    {language === "te" ? "దయచేసి యూట్యూబ్ ఛానెల్‌ను సందర్శించండి" : "Please visit our YouTube channel"}
-                  </p>
-                </div>
+              <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
+                <iframe
+                  src={video.url}
+                  title={video.title}
+                  className="absolute inset-0 h-full w-full"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
               </div>
               <div className="p-4">
                 <h3 className="font-['Cinzel'] text-xl text-white">{video.title}</h3>

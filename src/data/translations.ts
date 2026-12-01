@@ -118,7 +118,7 @@ type TranslationFile = {
     youtubeChannelTitle: string;
     youtubeChannelDescription: string;
     youtubeSubscribe: string;
-    videos: Array<{ title: string; description: string }>;
+    videos: Array<{ title: string; description: string; url: string }>;
   };
   contact: {
     heading: string;
@@ -288,27 +288,27 @@ export const translations: Record<Language, TranslationFile> = {
       testimonials: [
         {
           name: "K. Suresh",
-          problem: "బలవంతపు ఉపాయాలు లేకుండా నిజాయితీగా మార్గదర్శకత్వం",
+          problem: "Honest Guidance Without Forced Remedies",
           quote:
-            "మా ఇంటి మరియు కుటుంబ నిర్ణయాలకు మార్గదర్శకత్వం ఎంతో స్పష్టంగా, సాంప్రదాయబద్ధంగా మరియు విశ్వాసపూర్వకంగా అందింది.",
+            "The guidance was deeply personal and grounded in tradition. We received clarity for our home and family decisions.",
           fullStory:
-            "నేను నా కుటుంబం మరియు ఇంటి గురించి కొన్ని కొనసాగుతున్న సమస్యల కోసం శ్రీ వింజమూరి రాజేంద్ర ప్రసాద్ గారిని సంప్రదించాను. కన్సల్టేషన్ చాలా స్పష్టంగా మరియు సాంప్రదాయానికి అనుగుణంగా మార్గదర్శకత్వం అందించింది. ఈ ఉపాయాలను అమలు చేయడం మా కుటుంబ సంబంధాలలో సానుకూల మార్పులను తీసుకువచ్చింది, మరియు నాకు అందించిన స్పష్టత మరియు దిశకు నేను చాలా కృతజ్ఞతతో ఉన్నాను.",
+            "I approached Sri Vinjamuri Rajendra Prasad garu for guidance regarding ongoing issues in my family and home. The consultation was thoughtful and clearly explained in a traditional, practical manner. The suggested remedies were simple to follow and helped bring positive change to our family relationships. I am grateful for the clarity and direction we received.",
         },
         {
           name: "N. Devika",
-          problem: "మా ఇంటికి ఆచరణాత్మక వాస్తు స్పష్టత",
+          problem: "Practical Vastu Clarity for Our Home",
           quote:
-            "వాస్తు సలహాలు ఎంతో వివరంగా, ఆచరణాత్మకంగా మరియు ఆధ్యాత్మికంగా వివరించబడ్డాయి; అమలు చేయడం సులభంగా ఉంది.",
+            "The Vastu guidance was clearly explained, practical and uplifting. The recommendations were easy to apply and highly effective.",
           fullStory:
-            "వాస్తు శాస్త్రానికి నేను కొత్తగా ఉండటంతో ఈ కన్సల్టేషన్ చాలా ఉపయోగకరంగా అనిపించింది. సలహాలు సులభంగా అర్థమయ్యేలా, వెంటనే అమలు చేయగలిగేలా వివరించారు. సూచించిన మార్పులు చేసిన తర్వాత నా ఇంటి శక్తి మరియు కుటుంబ శ్రేయస్సులో గణనీయమైన మార్పును గమనించాము.",
+            "As someone new to Vastu Shastra, I found the consultation extremely helpful. The guidance was presented in a simple way that we could understand and apply. After making the recommended room, entrance and placement adjustments, we noticed better calmness and harmony throughout our home.",
         },
         {
           name: "P. Kumar",
-          problem: "ప్రశాంతత & పారదర్శకంగా కన్సల్టేషన్",
+          problem: "Calm & Transparent Consultation",
           quote:
-            "ప్రశాంతంగా, ఆలోచనాత్మకంగా జరిగిన ఈ కన్సల్టేషన్ ప్రతి సందేహానికి నమ్మకంగా, స్పష్టంగా సమాధానం ఇచ్చింది.",
+            "The consultation was calm and thoughtful, and every concern was answered with confidence and clarity.",
           fullStory:
-            "ఈ కన్సల్టేషన్ నా ఆలోచనలను పూర్తిగా మార్పు చేసింది. నా సందేహాలన్నింటికి సమాధానాలు ఇస్తూ ముందుకు వెళ్లే స్పష్టమైన మార్గం చూపించారు. సంప్రదాయ వేద జ్ఞానం మరియు ఆచరణాత్మక సలహాల కలయిక నాకు చాలా సహాయకరంగా ఉంది. కన్సల్టేషన్ తర్వాత నా నిర్ణయాలపై నమ్మకం పెరిగింది మరియు మనసులో ప్రశాంతత కలిగింది.",
+            "The consultation addressed all of my concerns and gave me a clear path forward. The balance of traditional wisdom and practical advice was exactly what I needed. I left the session feeling informed, empowered and at peace with the decisions I had to make.",
         },
         {
           name: "R. Lakshmi",
@@ -490,24 +490,32 @@ export const translations: Record<Language, TranslationFile> = {
       youtubeChannelLabel: "Sudarshan Bhakti Vlogs",
       youtubeChannelTitle: "Spiritual Wisdom for Everyday Life",
       youtubeChannelDescription:
-        "Welcome to Sudarshan Bhakti Vlogs—our Telugu YouTube channel for devotional wisdom, Hindu Dharma, astrology based on birth details, Vastu guidance, uplifting speeches, devotional slokas, and thoughtful spiritual vlogs inspired by revered spiritual teachers.",
+        "Welcome to Sudarshan Bhakti Vlogs, a spiritual Telugu YouTube channel featuring Hindu Dharma teachings, devotional speeches, Chaganti Koteswara Rao and Garikapati Narasimha Rao inspirations, bhakti slokas, astrology based on birth details, Vastu guidance, and thoughtful vlogs for a peaceful life.",
       youtubeSubscribe: "Visit & Subscribe on YouTube",
       videos: [
         {
-          title: "Vastu Tips for New Homes",
-          description: "Simple and effective guidance for shaping a balanced and supportive home environment.",
+          title: "Divine Venkatachalam Temple that Removes Our Sins",
+          description:
+            "Discover the spiritual significance of Venkatachalam during Karthika Masam through enlightening discourse.",
+          url: "https://www.youtube.com/embed/pZbVvMyTY9E",
         },
         {
-          title: "Astrology Guidance for Career Growth",
-          description: "Career planning with awareness of planetary timing, discipline, and opportunity.",
+          title: "Hanuman Chalisa",
+          description:
+            "Listen with devotion for courage, strength, protection and peace of mind.",
+          url: "https://www.youtube.com/embed/TGxR-31y8Nc",
         },
         {
-          title: "Remedial Rituals & Daily Spiritual Practices",
-          description: "Practical spiritual routines to encourage calmness, clarity, and positive energy.",
+          title: "Rukmini Kalyanam for Marriage Delays",
+          description:
+            "A traditional spiritual explanation for families seeking clarity about marriage delays or obstacles.",
+          url: "https://www.youtube.com/embed/07AkS-3rvgs",
         },
         {
-          title: "Marriage Matching and Muhurtham Guidance",
-          description: "A respectful look at compatibility, timing, and family harmony for important milestones.",
+          title: "Everyone Cannot Enter Arunachalam",
+          description:
+            "A spiritual discourse explaining the deeper meaning and sacred atmosphere of Arunachalam.",
+          url: "https://www.youtube.com/embed/D2FDIt7CkPo",
         },
       ],
     },
@@ -718,9 +726,9 @@ export const translations: Record<Language, TranslationFile> = {
         },
         {
           name: "పి. కుమార్",
-          problem: "ప్రశాంతత & పారదర్శకంగా కన్సల్టేషన్",
+          problem: "సమాధానం & పారదర్శకంగా కన్సల్టేషన్",
           quote:
-            "ప్రశాంతంగా, ఆలోచనాత్మకంగా జరిగిన ఈ కన్సల్టేషన్ ప్రతి సందేహానికి నమ్మకంగా, స్పష్టంగా సమాధానం ఇచ్చింది.",
+            "కన్సల్టేషన్ ప్రశాంతంగా మరియు ఆలోచనాత్మకంగా జరిగింది, ప్రతి సందేహానికి నమ్మకంగా మరియు స్పష్టంగా సమాధానం ఇచ్చారు.",
           fullStory:
             "ఈ కన్సల్టేషన్ నా ఆలోచనలను పూర్తిగా మార్పు చేసింది. నా సందేహాలన్నింటికి సమాధానాలు ఇస్తూ ముందుకు వెళ్లే స్పష్టమైన మార్గం చూపించారు. సంప్రదాయ వేద జ్ఞానం మరియు ఆచరణాత్మక సలహాల కలయిక నాకు చాలా సహాయకరంగా ఉంది. కన్సల్టేషన్ తర్వాత నా నిర్ణయాలపై నమ్మకం పెరిగింది మరియు మనసులో ప్రశాంతత కలిగింది.",
         },
@@ -728,7 +736,7 @@ export const translations: Record<Language, TranslationFile> = {
           name: "ఆర్. లక్ష్మీ",
           problem: "వివాహం ఆలస్యం మరియు కుటుంబంలో అభిప్రాయ భేదాలు",
           quote:
-            "జాతక మార్గదర్శకత్వం ఆలస్యానికి సంబంధించిన విషయాలను కుటుంబం ప్రశాంతంగా అర్థం చేసుకోవడానికి మరియు మంచి ముహూర్తాన్ని నమ్మకంగా ఎంచుకోవడానికి సహాయపడింది.",
+            "జాతక మార్గదర్శకనం ఆలస్యానికి సంబంధించిన విషయాలను కుటుంబం ప్రశాంతంగా అర్థం చేసుకోవడానికి మరియు మంచి ముహూర్తాన్ని నమ్మకంగా ఎంచుకోవడానికి సహాయపడింది.",
           fullStory:
             "లక్ష్మి వివాహానికి చాలా కాలం ఆలస్యం అయ్యింది, పొంతన విషయంలో కుటుంబ సభ్యులకు అనేక సందేహాలు ఉండేవి. వివరణాత్మక జాతక మరియు వివాహ పొంతన కన్సల్టేషన్ తరువాత, సంబంధిత గ్రహకాలం, దోష అంశాలు మరియు ఆచరణాత్మక విషయాలు స్పష్టంగా వివరించబడ్డాయి. సరైన ముహూర్త మార్గదర్శకత్వం మరియు సులభమైన ఉపాయాలు అందించబడ్డాయి. కుటుంబం ఈ విషయాలను ధైర్యంగా పరిశీలించి, సరైన సమయంలో ముందుకు సాగగలిగింది.",
         },
@@ -908,20 +916,28 @@ export const translations: Record<Language, TranslationFile> = {
       youtubeSubscribe: "యూట్యూబ్‌లో చూడండి & సభ్యత్వం పొందండి",
       videos: [
         {
-          title: "కొత్త ఇంటికి వాస్తు చిట్కాలు",
-          description: "సమతుల్యమైన, సంతోషకరమైన మరియు శక్తివంతమైన ఇంటి వాతావరణం కోసం సులభమైన మార్గదర్శకత్వం.",
+          title: "పాపాలను పోగొట్టే మహిమాన్విత దివ్యక్షేత్రం వెంకటాచలం",
+          description:
+            "కార్తీక మాసంలో వినాల్సిన వెంకటాచల దివ్యక్షేత్ర మహిమను చాగంటి కోటేశ్వరరావు గారి మాటల్లో తెలుసుకోండి.",
+          url: "https://www.youtube.com/embed/pZbVvMyTY9E",
         },
         {
-          title: "వృత్తి సాఫల్యానికి జ్యోతిష్య సలహాలు",
-          description: "గ్రహకాలం, క్రమశిక్షణ మరియు అవకాశాలను పరిగణనలో ఉంచిన వృత్తి ప్రణాళిక.",
+          title: "హనుమాన్ చాలీసా",
+          description:
+            "ధైర్యం, శక్తి, రక్షణ మరియు మనసుకు ప్రశాంతత కోసం హనుమాన్ చాలీసాను భక్తిపూర్వకంగా వినండి.",
+          url: "https://www.youtube.com/embed/TGxR-31y8Nc",
         },
         {
-          title: "ఉపాయం విధానాలు & దైనందిన ఆధ్యాత్మిక పద్ధతులు",
-          description: "శాంతి, స్పష్టత మరియు శక్తిసమతుల్యత కోసం ఆచరణాత్మక ఆధ్యాత్మిక విధానాలు.",
+          title: "వివాహం ఆలస్యం అయితే రుక్మిణీ కల్యాణం",
+          description:
+            "వివాహం ఆలస్యం కావడం లేదా అడ్డంకులు రావడం వంటి పరిస్థితుల్లో రుక్మిణీ కల్యాణ కథను వినండి.",
+          url: "https://www.youtube.com/embed/07AkS-3rvgs",
         },
         {
-          title: "వివాహ పొంతన & ముహూర్తం సలహా",
-          description: "పెద్ద నిర్ణయాలకు సరిపోయే సమయం, అనుకూలత మరియు కుటుంబ శాంతిని వివరించే వీడియోలు.",
+          title: "అందరూ అరుణాచలంలోకి ప్రవేశించలేరు",
+          description:
+            "అరుణాచలం పట్ల ఉండే ఆధ్యాత్మిక కథనం మరియు అందరూ ప్రవేశించలేని నేపథ్యాన్ని తెలియజేసే చిన్న ఉపన్యాసం.",
+          url: "https://www.youtube.com/embed/D2FDIt7CkPo",
         },
       ],
     },
