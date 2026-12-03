@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#0B132B"/>
+  <circle cx="256" cy="256" r="176" fill="#F5B733" stroke="#FCD34D" stroke-width="18"/>
+  <circle cx="256" cy="256" r="158" fill="#F59E0B" stroke="#D97706" stroke-width="8"/>
+  <text
+    x="256"
+    y="318"
+    fill="#0B132B"
+    font-family="Noto Sans Telugu, Arial Unicode MS, sans-serif"
+    font-size="210"
+    font-weight="700"
+    text-anchor="middle"
+  >ॐ</text>
+  <circle cx="256" cy="256" r="193" fill="none" stroke="#FBBF24" stroke-width="10" stroke-opacity="0.45"/>
+</svg>
