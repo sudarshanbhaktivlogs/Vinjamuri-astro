@@ -219,7 +219,7 @@ export const translations: Record<Language, TranslationFile> = {
       subtitle:
         "Speak directly with Sri Vinjamuri Rajendra Prasad garu. We listen to your problem first, offer clear guidance with zero upfront fees, and never push unnecessary pujas or yantras.",
       legacy:
-        "Available Mon–Sat, 9:00 AM–8:00 PM IST. Keep your Date, Time & Place of Birth (or floor plan) ready for faster guidance.",
+        "Serving devotees, families, and NRI clients with time-tested wisdom, compassionate listening, and guidance that respects both tradition and daily life realities.",
       heroNote:
         "Available Mon–Sat, 9:00 AM – 8:00 PM IST. Keep your Date, Time & Place of Birth (or floor plan) ready for faster guidance.",
       promiseTitle: "Our Promise to You",
@@ -645,7 +645,7 @@ export const translations: Record<Language, TranslationFile> = {
       subtitle:
         "శ్రీ వింజమూరి రాజేంద్ర ప్రసాద్ గారితో నేరుగా మాట్లాడండి. ముందుగా మీ సమస్యను విని, ముందస్తు ఫీజు లేకుండా స్పష్టమైన మార్గదర్శకత్వం ఇస్తాము. అనవసరమైన పూజలు లేదా యంత్రాలు కొనమని ఎప్పుడూ ఒత్తిడి చేయము.",
       legacy:
-        "సోమవారం నుండి శనివారం వరకు ఉదయం 9:00 నుండి సాయంత్రం 8:00 వరకు అందుబాటులో ఉంటాము. త్వరిత మార్గదర్శకత్వం కోసం పుట్టిన తేది, సమయం, స్థలం (లేదా ఫ్లోర్ ప్లాన్) సిద్ధంగా ఉంచుకోండి.",
+        "భక్తులు, కుటుంబాలు మరియు NRI సందర్శకులకు సంప్రదాయ జ్ఞానం, సహానుభూతి మరియు వ్యక్తిగత హృదయపూర్వక సూచనలు అందిస్తున్నాము.",
       heroNote:
         "సోమవారం నుండి శనివారం వరకు ఉదయం 9:00 నుండి సాయంత్రం 8:00 IST వరకు అందుబాటులో ఉంటాము. త్వరిత మార్గదర్శకత్వం కోసం పుట్టిన తేది, సమయం, స్థలం లేదా ఫ్లోర్ ప్లాన్ సిద్ధంగా ఉంచుకోండి.",
       promiseTitle: "మీకు మా హామీ",

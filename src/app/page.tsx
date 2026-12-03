@@ -49,9 +49,11 @@ export default function HomePage() {
             <BadgeCheck className="h-3.5 w-3.5" />
             {copy.home.eyebrow}
           </span>
-          <h1 className="mt-6 text-4xl leading-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            <span className="block font-['Cinzel'] text-amber-700">{copy.home.headline}</span>
-            <span className="mt-3 block text-slate-900">{copy.home.title}</span>
+          <p className="mt-6 font-['Cinzel'] text-xl font-semibold text-amber-700 sm:text-2xl">
+            {copy.home.headline}
+          </p>
+          <h1 className="mt-3 text-4xl leading-tight text-slate-900 sm:text-5xl lg:text-6xl">
+            {copy.home.title}
           </h1>
           <p className="mt-5 text-lg leading-8 text-slate-700">{copy.home.subtitle}</p>
           <p className="mt-3 text-base leading-7 text-slate-600">{copy.home.legacy}</p>
@@ -67,7 +69,7 @@ export default function HomePage() {
             <a
               href={buildWhatsAppUrl("Namaskaram Guruji, I would like to discuss my problem.")}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-50 px-5 py-3 text-sm font-semibold text-emerald-800 shadow-sm"
             >
               {copy.buttons.whatsappNow} <ArrowRight className="h-4 w-4" />
@@ -302,13 +304,21 @@ export default function HomePage() {
         )}
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-1 border-t border-amber-500/30 bg-slate-950 p-2 shadow-[0_-8px_30px_rgba(15,23,42,0.25)] sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-px border-t border-amber-500/30 bg-slate-950 p-2 shadow-[0_-8px_30px_rgba(15,23,42,0.25)] sm:hidden">
         <a
           href="tel:+919704527404"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 text-center text-sm font-bold text-slate-950"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-l-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 text-center text-sm font-bold text-slate-950"
         >
           <Phone className="h-4 w-4" />
-          {language === "te" ? "గురువును కాల్ చేయండి" : "Call Guruji Now"}
+          {language === "te" ? "గురువును కాల్ చేయండి" : "Call Now"}
+        </a>
+        <a
+          href={buildWhatsAppUrl("Namaskaram Guruji, I would like to discuss my problem.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-r-xl bg-emerald-500 px-3 text-center text-sm font-bold text-white"
+        >
+          {copy.buttons.whatsappNow}
         </a>
       </div>
     </div>

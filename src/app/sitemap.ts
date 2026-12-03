@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((route, index) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date("2026-11-21"),
+    lastModified: new Date("2026-12-02"),
     changeFrequency: index === 0 ? "weekly" : "monthly",
     priority: index === 0 ? 1 : 0.8,
   }));

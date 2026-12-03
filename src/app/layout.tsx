@@ -30,28 +30,33 @@ const telugu = Noto_Sans_Telugu({
 export const metadata: Metadata = {
   metadataBase: new URL("https://vinjamuri.in"),
   title: {
-    default: "Sri Sudarshan Vastu Jyothishalayam | Vedic Astrology in Bapatla",
+    default: "Sri Sudarshan Vastu Jyothishalayam | Vedic Astrology & Vastu in Bapatla",
     template: "%s | Sri Sudarshan Vastu Jyothishalayam",
   },
   description:
-    "Authentic Vedic astrology, Vastu consultation, horoscope analysis, palmistry, marriage matching, muhurtham and personalised remedies by Sri Vinjamuri Rajendra Prasad garu in Bapatla, Andhra Pradesh.",
+    "Vedic astrology, Vastu Shastra, horoscope, palmistry and NRI consultations in Bapatla, Andhra Pradesh. Zero upfront fee—pay only after you are satisfied.",
   keywords: [
     "Vedic astrology Bapatla",
     "Vastu consultant Andhra Pradesh",
     "Sri Sudarshan Vastu Jyothishalayam",
     "Sri Vinjamuri Rajendra Prasad",
+    "NRI astrology consultation",
+    "Telugu astrology",
     "horoscope consultation",
     "marriage matching",
     "muhurtham",
     "palmistry",
     "Vastu remedies",
-    "Telugu astrology",
   ],
   authors: [{ name: "Sri Vinjamuri Rajendra Prasad garu" }],
   creator: "Sri Sudarshan Vastu Jyothishalayam",
   publisher: "Sri Sudarshan Vastu Jyothishalayam",
   category: "Astrology and Spiritual Consultation",
   alternates: { canonical: "/" },
+  // Paste the exact Google Search Console HTML verification token here.
+  verification: {
+    google: "MRIxZBj5tXe-yvuhnDhzqhQ4OWSd_CioKvwtl3EZPbA",
+  },
   robots: {
     index: true,
     follow: true,
@@ -77,10 +82,10 @@ export const metadata: Metadata = {
       "Personal horoscope, Vastu, palmistry, marriage matching and remedial guidance with Sri Vinjamuri Rajendra Prasad garu.",
     images: [
       {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Sri Sudarshan Vastu Jyothishalayam — Vedic Astrology and Vastu",
+        url: "/guruji.jpg",
+        width: 900,
+        height: 1050,
+        alt: "Sri Vinjamuri Rajendra Prasad Garu — Vedic Astrology and Vastu Guidance",
       },
     ],
   },
@@ -89,7 +94,7 @@ export const metadata: Metadata = {
     title: "Sri Sudarshan Vastu Jyothishalayam",
     description:
       "Trusted Vedic astrology and Vastu guidance in Bapatla, Andhra Pradesh.",
-    images: ["/og-image.svg"],
+    images: ["/guruji.jpg"],
   },
 };
 
@@ -104,8 +109,10 @@ const structuredData = {
   description:
     "Vedic astrology, Vastu Shastra, palmistry, horoscope analysis, marriage matching, muhurtham and personalised spiritual remedies.",
   areaServed: ["India", "Andhra Pradesh", "Bapatla", "Global NRI clients"],
+  image: "https://vinjamuri.in/guruji.jpg",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Rajavolu (Village), Cherukupalli (Md)",
     addressLocality: "Rajavolu",
     addressRegion: "Andhra Pradesh",
     postalCode: "522259",
