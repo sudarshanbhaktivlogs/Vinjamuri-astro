@@ -46,6 +46,9 @@ type TranslationFile = {
     coreServices: string;
     clientVoices: string;
     viewAllServices: string;
+    feesTitle: string;
+    feesText: string;
+    separateCosts: string;
   };
   home: {
     eyebrow: string;
@@ -81,6 +84,7 @@ type TranslationFile = {
     heading: string;
     intro: string;
     services: Array<{
+      id: "astrology" | "vastu" | "palmistry" | "marriage" | "homam";
       title: string;
       description: string;
       duration: string;
@@ -95,10 +99,13 @@ type TranslationFile = {
     eyebrow: string;
     heading: string;
     intro: string;
-    categories: string[];
+    categories: Array<{
+      id: "all" | "gemstones" | "rudrakshas" | "yantras" | "homams";
+      label: string;
+    }>;
     items: Array<{
       name: string;
-      category: string;
+      category: "gemstones" | "rudrakshas" | "yantras" | "homams";
       description: string;
     }>;
     cta: string;
@@ -111,6 +118,8 @@ type TranslationFile = {
     bioTwo: string;
     legacyTitle: string;
     legacyList: string[];
+    practicalDetailsTitle: string;
+    practicalDetails: Array<{ title: string; description: string }>;
     bookSession: string;
     videoSectionLabel: string;
     videoSectionTitle: string;
@@ -138,7 +147,10 @@ type TranslationFile = {
       message: string;
       messagePreview: string;
     };
-    formOptions: string[];
+    formOptions: Array<{
+      id: "astrology" | "vastu" | "palmistry" | "gemstone" | "homam" | "marriage";
+      label: string;
+    }>;
     modeOptions: string[];
     placeholders: {
       fullName: string;
@@ -211,6 +223,11 @@ export const translations: Record<Language, TranslationFile> = {
       coreServices: "Core Services",
       clientVoices: "Client Voices",
       viewAllServices: "View all services",
+      feesTitle: "Fees and separate costs",
+      feesText:
+        "The site's current promise is no upfront fee for the initial consultation; Dakshina is offered after the guidance only if you are satisfied. Please confirm the arrangement when booking.",
+      separateCosts:
+        "Any separately requested puja, homam, gemstone, Rudraksha, or Yantra is not included in the consultation. Ask for the details and total cost before deciding; no purchase or ritual should be required to receive a consultation.",
     },
     home: {
       eyebrow: "Traditional Vedic Guidance",
@@ -348,9 +365,11 @@ export const translations: Record<Language, TranslationFile> = {
     services: {
       eyebrow: "Sri Sudarshan",
       heading: "Consultation Services",
-      intro: "Personalised remedies and spiritual guidance rooted in Vedic tradition.",
+      intro:
+        "Choose from Vedic astrology, Vastu, palmistry, marriage matching, and muhurtham guidance. Each consultation begins by listening to your question and explaining the traditional guidance in clear, practical language. For astrology or marriage matching, keep the relevant birth details ready; for Vastu, ask what floor plan, photos, or measurements may help. The format and duration shown on each service are a guide—please confirm availability and any costs before booking. Guidance is based on traditional practice and does not guarantee a particular outcome.",
       services: [
         {
+          id: "astrology",
           title: "Horoscope & Kundli Analysis",
           description:
             "Detailed birth chart evaluation, planetary analysis, dosa assessment, and guidance grounded in classical Vedic principles.",
@@ -363,6 +382,7 @@ export const translations: Record<Language, TranslationFile> = {
           ],
         },
         {
+          id: "vastu",
           title: "Residential & Commercial Vastu",
           description:
             "Comprehensive analysis of homes, offices, and commercial spaces with practical remedies for improved energy flow.",
@@ -375,6 +395,7 @@ export const translations: Record<Language, TranslationFile> = {
           ],
         },
         {
+          id: "palmistry",
           title: "Palmistry & Face Reading",
           description:
             "Hand and facial analysis through traditional methods to understand personality, resilience, and life patterns.",
@@ -387,6 +408,7 @@ export const translations: Record<Language, TranslationFile> = {
           ],
         },
         {
+          id: "marriage",
           title: "Muhurtham & Marriage Matching",
           description:
             "Auspicious timing guidance, compatibility review, and family-centred decision support for important life events.",
@@ -399,6 +421,7 @@ export const translations: Record<Language, TranslationFile> = {
           ],
         },
         {
+          id: "homam",
           title: "Vedic Homams & Yantras",
           description:
             "Custom remedial rituals, energized yantras, and homam guidance for peace, prosperity, and spiritual upliftment.",
@@ -420,48 +443,54 @@ export const translations: Record<Language, TranslationFile> = {
       eyebrow: "Sacred Remedies",
       heading: "Vastu & Remedies",
       intro:
-        "Authentic gemstones, Nepalese Rudraksha, energized Yantras, and Vedic homams for balance, protection, and spiritual harmony.",
-      categories: ["All", "Gemstones", "Rudrakshas", "Yantras"],
+        "Explore the traditional remedies discussed at Sri Sudarshan Vastu Jyothishalayam, including gemstones, Rudraksha, Yantras, and homams. Recommendations should follow a conversation about your needs—not pressure to buy. Ask Guruji what an item or ritual involves, whether it is currently available, and its full cost before deciding. Spiritual guidance and remedies do not guarantee a particular result.",
+      categories: [
+        { id: "all", label: "All" },
+        { id: "gemstones", label: "Gemstones" },
+        { id: "rudrakshas", label: "Rudrakshas" },
+        { id: "yantras", label: "Yantras" },
+        { id: "homams", label: "Homams" },
+      ],
       items: [
         {
-          name: "Certified Navaratna Gemstones",
-          category: "Gemstones",
+          name: "Navaratna Gemstones",
+          category: "gemstones",
           description:
-            "Blessed and astrologically guided gemstones for planetary balance, harmony, and prosperity.",
+            "Ask for a personal consultation before choosing a gemstone. Any recommendation is traditional guidance, not a promise of a particular result.",
         },
         {
-          name: "Nepalese Rudraksha Malas",
-          category: "Rudrakshas",
+          name: "Rudraksha Malas",
+          category: "rudrakshas",
           description:
-            "Sacred bead malas chosen for concentration, emotional steadiness, and positive spiritual energy.",
+            "Ask about bead details, availability, and price before purchase. Traditional or spiritual benefits are not guaranteed outcomes.",
         },
         {
-          name: "Energized Vastu Yantras",
-          category: "Yantras",
+          name: "Vastu Yantras",
+          category: "yantras",
           description:
-            "Sacred geometric instruments designed to balance energetic flow in homes, shops, and workplaces.",
+            "Discuss the intended use and placement with Guruji. Ask about the item, any preparation, availability, and cost before deciding.",
         },
         {
           name: "Dosha Nivarana Homams",
-          category: "Gemstones",
+          category: "homams",
           description:
-            "Traditional fire rituals to support emotional balance, peace, and spiritual restoration.",
+            "Ask about the purpose, format, what is included, and the total cost before deciding whether to arrange a homam.",
         },
         {
           name: "గోమెద / పసుపు పచ్చ",
-          category: "నవరత్నాలు",
+          category: "gemstones",
           description:
             "శ్రద్ధగా జాతక విశ్లేషణ చేసిన తర్వాత సిఫారసు చేయబడే గ్రహరత్నాలు.",
         },
         {
           name: "Five Mukhi Rudraksha",
-          category: "Rudrakshas",
+          category: "rudrakshas",
           description:
             "A timeless Rudraksha for focus, courage, faith, and inner clarity.",
         },
         {
           name: "Sri Yantra & Kubera Yantra",
-          category: "Yantras",
+          category: "yantras",
           description:
             "Powerful yantras for prosperity, harmony, and supportive energy flow in daily life.",
         },
@@ -471,12 +500,28 @@ export const translations: Record<Language, TranslationFile> = {
     about: {
       eyebrow: "Spiritual Heritage",
       heading: "About the Guru",
-      intro: "A lineage of faith, discipline, and sacred wisdom.",
+      intro:
+        "Sri Sudarshan Vastu Jyothishalayam is based in Rajavolu village, Bapatla district, Andhra Pradesh. This page introduces the consultation areas, location, and ways to get in touch. For details about Guruji’s teachers, training, or years of experience, please ask him directly so you receive accurate information.",
       bioOne:
-        "Sri Vinjamuri Rajendra Prasad garu is a respected Vedic astrologer and Vastu advisor known for combining traditional wisdom with compassionate guidance. His consultations help families, business owners, and spiritual seekers align with cosmic rhythm through astrology, remedies, and practical Vastu balancing.",
+        "Sri Vinjamuri Rajendra Prasad garu leads Sri Sudarshan Vastu Jyothishalayam in Rajavolu village, Bapatla district. The practice offers consultations in Vedic astrology, Vastu, palmistry, muhurtham, and marriage matching.",
       bioTwo:
-        "Rooted in a disciplined spiritual lineage and years of practical experience, he brings a calm, honest, and deeply thoughtful approach to every consultation—whether for life guidance, property harmonisation, marriage decisions, or remedial rituals.",
+        "Some consultations are available by phone or video, and some may be arranged in person. Please contact Guruji to confirm the suitable format and preferred consultation language before booking. Guidance is based on traditional practice and does not guarantee a particular outcome.",
       legacyTitle: "Legacy & Specialisation",
+      practicalDetailsTitle: "Before you book",
+      practicalDetails: [
+        {
+          title: "Based in Rajavolu",
+          description: "Rajavolu village, Cherukupalli mandal, Bapatla district, Andhra Pradesh.",
+        },
+        {
+          title: "Consultation format",
+          description: "Phone/video and in-person availability depends on the service. Contact us to confirm what is available for your request.",
+        },
+        {
+          title: "Consultation language",
+          description: "Please tell us your preferred language when you contact us and confirm availability for your appointment.",
+        },
+      ],
       legacyList: [
         "Vedic Astrology and Horoscope Consultation",
         "Vastu Shastra for homes, offices, and commercial spaces",
@@ -521,12 +566,13 @@ export const translations: Record<Language, TranslationFile> = {
     },
     contact: {
       heading: "Consultation Request",
-      intro: "Share your details and we will respond with the right guidance.",
+      intro:
+        "Tell us which service you are interested in, how you prefer to meet, and the best way to contact you. Share birth details only when relevant to your request; for Vastu, ask first which property details would be useful. Sending this form is a request, not a confirmed appointment—please agree on the time, format, and any cost directly before proceeding.",
       bookingGuideTitle: "How to book your consultation",
       bookingSteps: [
-        "Share your concern and the required details in the form below.",
-        "Choose the consultation type and mode that matches your need.",
-        "Submit via WhatsApp or email backup and receive a response with spiritual guidance.",
+        "Choose a consultation type and preferred format; describe your question briefly.",
+        "Share only the relevant details. For astrology, birth date, time, and place may be needed; for Vastu, ask what plan or photos to prepare.",
+        "Send your request by WhatsApp or email. Confirm availability, appointment time, and any cost before the consultation is arranged.",
       ],
       learningTitle: "Helpful Questions",
       form: {
@@ -542,12 +588,12 @@ export const translations: Record<Language, TranslationFile> = {
         messagePreview: "Live Message Preview",
       },
       formOptions: [
-        "Astrology",
-        "Vastu",
-        "Palmistry",
-        "Gemstone/Yantra",
-        "Homam",
-        "Marriage Matching",
+        { id: "astrology", label: "Astrology" },
+        { id: "vastu", label: "Vastu" },
+        { id: "palmistry", label: "Palmistry" },
+        { id: "gemstone", label: "Gemstone/Yantra" },
+        { id: "homam", label: "Homam" },
+        { id: "marriage", label: "Marriage Matching" },
       ],
       modeOptions: ["Online Phone/Video", "In-Person"],
       placeholders: {
@@ -637,6 +683,11 @@ export const translations: Record<Language, TranslationFile> = {
       coreServices: "ప్రధాన సేవలు",
       clientVoices: "క్లయింట్ వ్యాఖ్యలు",
       viewAllServices: "సేవలను చూడండి",
+      feesTitle: "సంప్రదింపు రుసుము మరియు అదనపు ఖర్చులు",
+      feesText:
+        "ప్రస్తుత వెబ్‌సైట్ సమాచారం ప్రకారం, మొదటి సంప్రదింపుకు ముందస్తు చెల్లింపు లేదు; సూచనలు పొందిన తర్వాత సంతృప్తి ఉంటేనే దక్షిణ ఇవ్వవచ్చు. బుక్ చేసుకునే ముందు ఈ విధానాన్ని ఫోన్ ద్వారా నిర్ధారించుకోండి.",
+      separateCosts:
+        "ప్రత్యేకంగా కోరిన పూజ, హోమం, రత్నం, రుద్రాక్ష లేదా యంత్రం సంప్రదింపులో భాగం కాదు. నిర్ణయం తీసుకునే ముందు వివరాలు మరియు మొత్తం ఖర్చును తెలుసుకోండి. సంప్రదింపుకు ఉత్పత్తి కొనడం లేదా ఆచారం చేయించడం తప్పనిసరి కాదు.",
     },
     home: {
       eyebrow: "సాంప్రదాయక వేద మార్గదర్శకత్వం",
@@ -686,7 +737,7 @@ export const translations: Record<Language, TranslationFile> = {
       ],
       trustBadges: [
         { value: "28+", label: "సంవత్సరాల అనుభవం" },
-        { value: "3k+", label: "ప్రపంచవ్యాప్తంగా NRI & ఇండియన్ కన్సల్టేషన్స్" },
+        { value: "3k", label: "ప్రపంచవ్యాప్తంగా NRI & ఇండియన్ కన్సల్టేషన్స్" },
         { value: "100%", label: "సాంప్రదాయ వేద ఉపాయాలు" },
       ],
       featuredServices: [
@@ -770,9 +821,11 @@ export const translations: Record<Language, TranslationFile> = {
     services: {
       eyebrow: "శ్రీ సుదర్శన",
       heading: "సేవల వివరాలు",
-      intro: "వేద సంప్రదాయానికి ప్రతిస్పందించే వ్యక్తిగత మరియు సహజమైన మార్గదర్శకత్వం.",
+      intro:
+        "వేద జ్యోతిష్యం, వాస్తు, హస్తసాముద్రికం, వివాహ పొంతన మరియు ముహూర్త మార్గదర్శకత్వంలో మీ అవసరానికి తగిన సేవను ఎంచుకోండి. ప్రతి సంప్రదింపులో ముందుగా మీ ప్రశ్నను శ్రద్ధగా విని, సంప్రదాయ సూచనలను స్పష్టంగా, సులభమైన భాషలో వివరిస్తాము. జ్యోతిష్యం లేదా వివాహ పొంతన కోసం సంబంధిత జన్మ వివరాలను సిద్ధంగా ఉంచండి; వాస్తు కోసం ఫ్లోర్ ప్లాన్, ఫోటోలు లేదా కొలతల్లో ఏవి ఉపయోగపడతాయో ముందుగా అడగండి. ప్రతి సేవలో చూపిన సమయం, విధానం ఒక అంచనా మాత్రమే—బుక్ చేసుకునే ముందు లభ్యత మరియు ఖర్చులను నిర్ధారించుకోండి. ఈ సూచనలు సంప్రదాయ పద్ధతుల ఆధారంగా ఉంటాయి; నిర్దిష్ట ఫలితానికి హామీ ఇవ్వవు.",
       services: [
         {
+          id: "astrology",
           title: "జాతక పరిశీలన & కుండలి విశ్లేషణ",
           description:
             "జన్మచార్ట్, గ్రహస్థితి, దోష విశ్లేషణ మరియు జీవిత దిశను శాస్త్రీయ వేద నిబంధనల ఆధారంగా వివరంగా తెలియజేయడం.",
@@ -785,6 +838,7 @@ export const translations: Record<Language, TranslationFile> = {
           ],
         },
         {
+          id: "vastu",
           title: "గృహ మరియు వ్యాపార వాస్తు",
           description:
             "ఇంటి, కార్యాలయం, వ్యాపార స్థలం వంటి చోట్ల శక్తి సమతుల్యత, దోష నివారణ మరియు సాధన మార్గదర్శకత్వం.",
@@ -797,6 +851,7 @@ export const translations: Record<Language, TranslationFile> = {
           ],
         },
         {
+          id: "palmistry",
           title: "హస్తసాముద్రికం & ముఖరీత్య విశ్లేషణ",
           description:
             "చేతుల చిహ్నాలు మరియు ముఖ లక్షణాలను సంప్రదాయపరంగా విశ్లేషించి వ్యక్తిత్వం, సమయం మరియు జీవిత నమూనాలను అర్థం చేసుకోవడం.",
@@ -809,6 +864,7 @@ export const translations: Record<Language, TranslationFile> = {
           ],
         },
         {
+          id: "marriage",
           title: "ముహుర్తం & వివాహ పొంతన",
           description:
             "సరైన సమయం, సరిపోలిక, మరియు కుటుంబ నిశ్చయాలకు అనుకూలమైన మార్గదర్శకత్వం.",
@@ -821,6 +877,7 @@ export const translations: Record<Language, TranslationFile> = {
           ],
         },
         {
+          id: "homam",
           title: "వేద హోమాలు & యంత్రాలు",
           description:
             "స్వచ్ఛమైన మరియు విశ్వాసపూర్వక ఆధ్యాత్మిక విధానాలతో శాంతి, సంపద మరియు జీవితశ్రేయస్సుకు సహాయపడే హోమాలు మరియు యంత్రాలు.",
@@ -835,55 +892,61 @@ export const translations: Record<Language, TranslationFile> = {
       ],
       ctaTitle: "మీ కోసం ప్రత్యేకమైన దైవిక సూచన కావాలా?",
       ctaText:
-        "మీ సమస్యను వివరించండి, మరియు مناسبة గాను ఉపాయం, వాస్తు లేదా ఆచార సలహా అందుబాటులో ఉంటుంది.",
+        "మీ సమస్యను వివరించండి. మీ అవసరానికి తగిన జ్యోతిష్యం, వాస్తు లేదా ఆచార మార్గదర్శకత్వం గురించి తెలుసుకోండి.",
       ctaButton: "కన్సల్టేషన్ బుక్ చేయండి",
     },
     remedies: {
       eyebrow: "పవిత్ర ఉపాయాలు",
       heading: "వాస్తు & ఉపాయాలు",
       intro:
-        "స్వచ్ఛమైన నవరత్నాలు, నేపాల్ రుద్రాక్షలు, యంత్రాలు మరియు వేద హోమాలతో శాంతి, శ్రేయస్సు మరియు ఆధ్యాత్మిక సమతుల్యతను పొందండి.",
-      categories: ["అన్నీ", "నవరత్నాలు", "రుద్రాక్షలు", "యంత్రాలు"],
+        "శ్రీ సుదర్శన వాస్తు జ్యోతిశాలయంలో చర్చించే సంప్రదాయ ఉపాయాలు—రత్నాలు, రుద్రాక్షలు, యంత్రాలు మరియు హోమాల గురించి తెలుసుకోండి. కొనుగోలు చేయమని ఒత్తిడి చేయకుండా, మీ అవసరాన్ని చర్చించిన తర్వాతే ఏ సూచనైనా తీసుకోవాలి. నిర్ణయం తీసుకునే ముందు వస్తువు లేదా ఆచారం వివరాలు, ప్రస్తుతం లభ్యత, మొత్తం ఖర్చు గురించి గురువుగారిని అడగండి. ఆధ్యాత్మిక సూచనలు లేదా ఉపాయాలు నిర్దిష్ట ఫలితానికి హామీ ఇవ్వవు.",
+      categories: [
+        { id: "all", label: "అన్నీ" },
+        { id: "gemstones", label: "నవరత్నాలు" },
+        { id: "rudrakshas", label: "రుద్రాక్షలు" },
+        { id: "yantras", label: "యంత్రాలు" },
+        { id: "homams", label: "హోమాలు" },
+      ],
       items: [
         {
-          name: "సర్టిఫైడ్ నవరత్నాలు",
-          category: "నవరత్నాలు",
+          name: "నవరత్నాలు",
+          category: "gemstones",
           description:
-            "గ్రహ సమతుల్యత, శాంతి మరియు సంపదను పెంపొందించే ఆచారబద్ధమైన రత్నాలు.",
+            "రత్నం ఎంచుకునే ముందు వ్యక్తిగత సంప్రదింపు తీసుకోండి. ఇవి సంప్రదాయ సూచనలు మాత్రమే; నిర్దిష్ట ఫలితానికి హామీ కాదు.",
         },
         {
-          name: "నేపాల్ రుద్రాక్ష మాల",
-          category: "రుద్రాక్షలు",
+          name: "రుద్రాక్ష మాల",
+          category: "rudrakshas",
           description:
-            "దృష్టి, మర్యాద, ఆధ్యాత్మిక స్థిరత్వం మరియు ధ్యానాత్మక శక్తిని పెంచే పవిత్ర మాలలు.",
+            "కొనుగోలు ముందు రుద్రాక్ష వివరాలు, లభ్యత మరియు ధరను అడగండి. సంప్రదాయ లేదా ఆధ్యాత్మిక ప్రయోజనాలు నిర్దిష్ట ఫలితాలకు హామీ కావు.",
         },
         {
-          name: "ఎనర్జైజ్డ్ వాస్తు యంత్రాలు",
-          category: "యంత్రాలు",
+          name: "వాస్తు యంత్రాలు",
+          category: "yantras",
           description:
-            "ఇంటి, కార్యాలయం, వ్యాపార స్థలాల్లో శక్తి సమతుల్యతను పెంపొందించే పవిత్ర జ్యామితీయ మూలకాలు.",
+            "వాడుక మరియు స్థాపన గురించి గురువుగారిని అడగండి. నిర్ణయం తీసుకునే ముందు వస్తువు వివరాలు, లభ్యత మరియు ధరను తెలుసుకోండి.",
         },
         {
           name: "దోష నివారణ హోమాలు",
-          category: "నవరత్నాలు",
+          category: "homams",
           description:
-            "ఆధ్యాత్మిక, మానసిక మరియు శక్తి స్థితిని మెరుగుపరచడానికి చేయబడే సంప్రదాయ అగ్నిహోమాలు.",
+            "హోమం ఉద్దేశం, విధానం, అందులో ఏమి ఉంటాయి, మొత్తం ఖర్చు వంటి వివరాలను ముందుగా అడిగి తెలుసుకోండి.",
         },
         {
           name: "గోమెద / పసుపు పచ్చ",
-          category: "నవరత్నాలు",
+          category: "gemstones",
           description:
             "శ్రద్ధగా జాతక విశ్లేషణ చేసిన తర్వాత సిఫారసు చేయబడే గ్రహరత్నాలు.",
         },
         {
           name: "పంచముఖ రుద్రాక్ష",
-          category: "రుద్రాక్షలు",
+          category: "rudrakshas",
           description:
             "ధైర్యం, దృష్టి, నమ్మకం మరియు అంతర్గత స్పష్టతను పెంచే పవిత్ర రుద్రాక్ష.",
         },
         {
           name: "శ్రీ యంత్రం & కుబేర యంత్రం",
-          category: "యంత్రాలు",
+          category: "yantras",
           description:
             "సంపద, శాంతి మరియు అభివృద్ధికి మద్దతు చేసే శక్తివంతమైన యంత్రాలు.",
         },
@@ -893,12 +956,28 @@ export const translations: Record<Language, TranslationFile> = {
     about: {
       eyebrow: "ఆధ్యాత్మిక వారసత్వం",
       heading: "గురువుగూర్చి",
-      intro: "నమ్మకం, శ్రద్ధ మరియు పవిత్ర జ్ఞానానికి చెందిన వారసత్వం.",
+      intro:
+        "శ్రీ సుదర్శన వాస్తు జ్యోతిశాలయం ఆంధ్రప్రదేశ్‌లోని బాపట్ల జిల్లా, రాజవోలు గ్రామంలో ఉంది. ఈ పేజీలో అందించే సంప్రదింపుల రకాలు, చిరునామా మరియు సంప్రదించే మార్గాల వివరాలు ఉన్నాయి. గురువుగారి గురువులు, శిక్షణ లేదా అనుభవ సంవత్సరాల గురించి ఖచ్చితమైన సమాచారం కోసం ఆయనను నేరుగా అడగండి.",
       bioOne:
-        "శ్రీ వింజమూరి రాజేంద్ర ప్రసాద్ గారు వేద జ్యోతిష్యం మరియు వాస్తు సలహాలకు ప్రసిద్ధులైన ప్రముఖ మార్గదర్శకులు. సంప్రదాయ జ్ఞానం, మానవీయ శ్రద్ధ మరియు సహనంతో వారి సలహాలు కుటుంబాలు, వ్యాపారస్థులు, మరియు ఆధ్యాత్మిక వ్యక్తులను సహాయపరుస్తాయి.",
+        "శ్రీ వింజమూరి రాజేంద్ర ప్రసాద్ గారు బాపట్ల జిల్లాలోని రాజవోలు గ్రామంలో శ్రీ సుదర్శన వాస్తు జ్యోతిశాలయాన్ని నిర్వహిస్తున్నారు. వేద జ్యోతిష్యం, వాస్తు, హస్తసాముద్రికం, ముహూర్తం మరియు వివాహ పొంతనపై సంప్రదింపులు అందిస్తారు.",
       bioTwo:
-        "శ్రద్ధ, అంకిత భావం మరియు సహజ అనుభవంతో కూడిన ఆయన మార్గదర్శకత్వం ప్రతి వ్యక్తి మరియు కుటుంబం కోసం శాంతి, సమతుల్యత మరియు స్ఫూర్తిని అందిస్తుంది. జీవితం, గృహం, వివాహం మరియు ఉపాయాల గురించి మార్గనిర్దేశం చేస్తున్నప్పుడు ఆయన సున్నితమైన మరియు అందమైన విధానాన్ని పాటిస్తారు.",
+        "కొన్ని సంప్రదింపులు ఫోన్ లేదా వీడియో ద్వారా అందుబాటులో ఉంటాయి; కొన్ని సందర్భాల్లో ప్రత్యక్షంగా కలిసే ఏర్పాట్లు చేయవచ్చు. బుక్ చేసుకునే ముందు మీ అవసరానికి సరిపోయే విధానం మరియు సంప్రదింపు భాషను గురువుగారితో నిర్ధారించుకోండి. సూచనలు సంప్రదాయ పద్ధతుల ఆధారంగా ఉంటాయి; నిర్దిష్ట ఫలితానికి హామీ ఇవ్వవు.",
       legacyTitle: "వారసత్వం & నిపుణత",
+      practicalDetailsTitle: "బుక్ చేసుకునే ముందు తెలుసుకోండి",
+      practicalDetails: [
+        {
+          title: "రాజవోలులో కేంద్రం",
+          description: "రాజవోలు గ్రామం, చేర్కుపల్లి మండలం, బాపట్ల జిల్లా, ఆంధ్రప్రదేశ్.",
+        },
+        {
+          title: "సంప్రదింపు విధానం",
+          description: "సేవను బట్టి ఫోన్/వీడియో లేదా ప్రత్యక్ష సంప్రదింపు అందుబాటులో ఉంటుంది. మీ అవసరానికి ఏది సాధ్యమో ముందుగా అడగండి.",
+        },
+        {
+          title: "సంప్రదింపు భాష",
+          description: "మీకు అనువైన భాషను సంప్రదించే సమయంలో తెలియజేసి, మీ అపాయింట్‌మెంట్‌కు అది అందుబాటులో ఉందో నిర్ధారించుకోండి.",
+        },
+      ],
       legacyList: [
         "వేద జ్యోతిష్యం మరియు కుండలి కన్సల్టేషన్",
         "ఇంటి, కార్యాలయం, వ్యాపార స్థలాల వాస్తు శాస్త్రం",
@@ -943,12 +1022,13 @@ export const translations: Record<Language, TranslationFile> = {
     },
     contact: {
       heading: "కన్సల్టేషన్ అభ్యర్థన",
-      intro: "మీ వివరాలను తెలియజేస్తే తగిన మార్గదర్శకత్వం అందించగలము.",
+      intro:
+        "మీకు కావలసిన సేవ, సంప్రదింపు విధానం, మిమ్మల్ని సంప్రదించడానికి అనువైన మార్గాన్ని తెలియజేయండి. మీ అభ్యర్థనకు అవసరమైన జన్మ వివరాలనే పంపండి; వాస్తు కోసం ఆస్తి వివరాలు ఏవి ఉపయోగపడతాయో ముందుగా అడగండి. ఈ ఫారమ్ పంపడం అపాయింట్‌మెంట్ నిర్ధారణ కాదు—ముందుకు వెళ్లే ముందు సమయం, విధానం మరియు ఖర్చు ఉంటే వాటిని నేరుగా నిర్ధారించుకోండి.",
       bookingGuideTitle: "కన్సల్టేషన్ బుక్ చేసే విధానం",
       bookingSteps: [
-        "క్రిందున్న ఫారమ్‌లో మీ సమస్య మరియు అవసరమైన వివరాలను తెలియజేయండి.",
-        "మీకు తగ్గట్టుగా కన్సల్టేషన్ రకం మరియు మోడ్‌ను ఎంచుకోండి.",
-        "వాట్సాప్ లేదా ఇమెయిల్ బాకప్ ద్వారా పంపండి; తరువాత మార్గదర్శకత్వం అందుతుంది.",
+        "సంప్రదింపు రకం, మీకు అనువైన విధానాన్ని ఎంచుకుని మీ ప్రశ్నను సంక్షిప్తంగా వివరించండి.",
+        "అవసరమైన వివరాలనే పంపండి. జ్యోతిష్యం కోసం పుట్టిన తేదీ, సమయం, స్థలం అవసరం కావచ్చు; వాస్తు కోసం ఏ ప్లాన్ లేదా ఫోటోలు సిద్ధం చేయాలో అడగండి.",
+        "వాట్సాప్ లేదా ఇమెయిల్ ద్వారా అభ్యర్థన పంపండి. సంప్రదింపు ఏర్పాటు చేసుకునే ముందు లభ్యత, సమయం మరియు ఖర్చు ఉంటే వాటిని నిర్ధారించుకోండి.",
       ],
       learningTitle: "సహాయక ప్రశ్నలు",
       form: {
@@ -964,12 +1044,12 @@ export const translations: Record<Language, TranslationFile> = {
         messagePreview: "లైవ్ సందేశం పరిదృశ్యం",
       },
       formOptions: [
-        "జ్యోతిష్యం",
-        "వాస్తు",
-        "హస్తసాముద్రికం",
-        "రత్నం/యంత్రం",
-        "హోమం",
-        "వివాహ పొంతన",
+        { id: "astrology", label: "జ్యోతిష్యం" },
+        { id: "vastu", label: "వాస్తు" },
+        { id: "palmistry", label: "హస్తసాముద్రికం" },
+        { id: "gemstone", label: "రత్నం/యంత్రం" },
+        { id: "homam", label: "హోమం" },
+        { id: "marriage", label: "వివాహ పొంతన" },
       ],
       modeOptions: ["ఆన్‌లైన్ ఫోన్/వీడియో", "వ్యక్తిగతంగా"],
       placeholders: {

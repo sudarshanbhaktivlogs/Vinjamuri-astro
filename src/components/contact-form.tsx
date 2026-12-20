@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2, MessageSquareText } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
@@ -24,7 +24,7 @@ type StatusState = {
   text: string;
 };
 
-const birthRequiredTypes = new Set(["Astrology", "Marriage Matching", "జ్యోతిష్యం", "వివాహ పొంతన"]);
+const birthRequiredTypes = new Set(["astrology", "marriage"]);
 
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -32,42 +32,34 @@ export function ContactForm() {
   const copy = translations[language];
   const consultationTypes = copy.contact.formOptions;
   const modeOptions = copy.contact.modeOptions;
+  const requestedService = searchParams.get("service");
+  const initialType =
+    consultationTypes.find((option) => option.id === requestedService)?.id ?? consultationTypes[0].id;
 
-  const [form, setForm] = useState<FormState>({
+  const [form, setForm] = useState<FormState>(() => ({
     name: "",
     phone: "",
-    type: consultationTypes[0],
+    type: initialType,
     mode: modeOptions[0],
     dob: "",
     tob: "",
     pob: "",
     message: "",
-  });
+  }));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<StatusState | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const selectedTypeLabel =
+    consultationTypes.find((option) => option.id === form.type)?.label ?? consultationTypes[0].label;
   const showBirthDetails = birthRequiredTypes.has(form.type);
-
-  useEffect(() => {
-    const serviceFromQuery = searchParams.get("service");
-    if (serviceFromQuery) {
-      setForm((current) => ({ ...current, type: serviceFromQuery }));
-    }
-  }, [searchParams]);
-
-  useEffect(() => {
-    if (!showBirthDetails) {
-      setForm((current) => ({ ...current, dob: "", tob: "", pob: "" }));
-    }
-  }, [showBirthDetails]);
 
   const previewMessage = useMemo(() => {
     const lines = [
       `${copy.footer.heading} ${copy.contact.form.messagePreview}`,
       `${copy.contact.form.fullName}: ${form.name || "-"}`,
       `${copy.contact.form.phone}: ${form.phone || "-"}`,
-      `${copy.contact.form.type}: ${form.type}`,
+      `${copy.contact.form.type}: ${selectedTypeLabel}`,
       `${copy.contact.form.mode}: ${form.mode}`,
     ];
 
@@ -80,10 +72,18 @@ export function ContactForm() {
     lines.push(`${copy.contact.form.message}: ${form.message || "-"}`);
 
     return lines.join("\n");
-  }, [copy, form, showBirthDetails]);
+  }, [copy, form, selectedTypeLabel, showBirthDetails]);
 
   const updateField = (field: keyof FormState, value: string) => {
-    setForm((current) => ({ ...current, [field]: value }));
+    setForm((current) => {
+      const next = { ...current, [field]: value };
+      if (field === "type" && !birthRequiredTypes.has(value)) {
+        next.dob = "";
+        next.tob = "";
+        next.pob = "";
+      }
+      return next;
+    });
     setErrors((current) => ({ ...current, [field]: "" }));
     setStatus(null);
   };
@@ -123,7 +123,7 @@ export function ContactForm() {
       "",
       `${copy.contact.form.fullName}: ${form.name}`,
       `${copy.contact.form.phone}: ${form.phone}`,
-      `${copy.contact.form.type}: ${form.type}`,
+      `${copy.contact.form.type}: ${selectedTypeLabel}`,
       `${copy.contact.form.mode}: ${form.mode}`,
     ];
 
@@ -174,10 +174,10 @@ export function ContactForm() {
         },
         body: JSON.stringify({
           access_key: accessKey,
-          subject: `Consultation request: ${form.type}`,
+          subject: `Consultation request: ${selectedTypeLabel}`,
           from_name: form.name,
           phone: form.phone,
-          consultation_type: form.type,
+          consultation_type: selectedTypeLabel,
           consultation_mode: form.mode,
           date_of_birth: form.dob,
           time_of_birth: form.tob,
@@ -262,8 +262,8 @@ export function ContactForm() {
               className="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-white outline-none transition focus:border-amber-400"
             >
               {consultationTypes.map((option) => (
-                <option key={option} value={option}>
-                  {option}
+                <option key={option.id} value={option.id}>
+                  {option.label}
                 </option>
               ))}
             </select>

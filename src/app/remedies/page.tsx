@@ -7,27 +7,20 @@ import { ArrowRight, Gem, Sparkles, Star } from "lucide-react";
 import { translations } from "@/data/translations";
 import { useLanguage } from "@/components/language-context";
 
-type RemedyCategory = "All" | "Gemstones" | "Rudrakshas" | "Yantras";
+type RemedyCategory = "all" | "gemstones" | "rudrakshas" | "yantras" | "homams";
 
 export default function RemediesPage() {
   const { language } = useLanguage();
   const copy = translations[language];
-  const [selectedCategory, setSelectedCategory] = useState<RemedyCategory>("All");
+  const [selectedCategory, setSelectedCategory] = useState<RemedyCategory>("all");
 
   const filteredItems = useMemo(() => {
-    if (selectedCategory === "All") {
+    if (selectedCategory === "all") {
       return copy.remedies.items;
     }
 
     return copy.remedies.items.filter((item) => item.category === selectedCategory);
   }, [copy.remedies.items, selectedCategory]);
-
-  const categories: RemedyCategory[] = [
-    "All",
-    "Gemstones",
-    "Rudrakshas",
-    "Yantras",
-  ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -48,16 +41,16 @@ export default function RemediesPage() {
       <div className="mt-10 flex flex-wrap gap-3">
         {copy.remedies.categories.map((category) => (
           <button
-            key={category}
+            key={category.id}
             type="button"
-            onClick={() => setSelectedCategory(category as RemedyCategory)}
+            onClick={() => setSelectedCategory(category.id)}
             className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
-              selectedCategory === category
+              selectedCategory === category.id
                 ? "border-amber-500 bg-amber-500 text-slate-950"
                 : "border-amber-500/30 bg-slate-900/60 text-slate-200 hover:border-amber-500 hover:text-amber-200"
             }`}
           >
-            {category}
+            {category.label}
           </button>
         ))}
       </div>
@@ -73,9 +66,11 @@ export default function RemediesPage() {
             className="rounded-3xl border border-amber-500/15 bg-slate-900/70 p-6 shadow-[0_0_25px_rgba(15,23,42,0.35)]"
           >
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-300">
-              {item.category === "Gemstones" || item.category === "నవరత్నాలు" ? <Star className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
+              {item.category === "gemstones" ? <Star className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
             </div>
-            <p className="text-xs uppercase tracking-[0.2em] text-amber-200">{item.category}</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-amber-200">
+              {copy.remedies.categories.find((category) => category.id === item.category)?.label}
+            </p>
             <h2 className="mt-3 font-['Cinzel'] text-2xl text-white">{item.name}</h2>
             <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
             <a
@@ -87,6 +82,12 @@ export default function RemediesPage() {
           </motion.article>
         ))}
       </div>
+
+      <aside className="mt-10 rounded-3xl border border-amber-500/20 bg-amber-50/80 p-6 text-slate-800">
+        <h2 className="font-['Cinzel'] text-2xl font-semibold">{copy.common.feesTitle}</h2>
+        <p className="mt-3 leading-7">{copy.common.feesText}</p>
+        <p className="mt-2 text-sm leading-7 text-slate-600">{copy.common.separateCosts}</p>
+      </aside>
     </div>
   );
 }

@@ -64,6 +64,18 @@ export default function AboutPage() {
         </div>
       </motion.section>
 
+      <section className="mt-10 rounded-3xl border border-amber-500/20 bg-slate-900/70 p-6 sm:p-8">
+        <h2 className="font-['Cinzel'] text-2xl text-amber-200">{copy.about.practicalDetailsTitle}</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {copy.about.practicalDetails.map((detail) => (
+            <article key={detail.title} className="rounded-2xl border border-slate-700 bg-slate-950/60 p-5">
+              <h3 className="font-semibold text-white">{detail.title}</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-300">{detail.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="mt-16">
         <motion.div
           initial={{ opacity: 0, y: 18 }}

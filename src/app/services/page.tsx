@@ -43,6 +43,7 @@ export default function ServicesPage() {
         {copy.services.services.map((service, index) => (
           <ServiceCard
             key={service.title}
+            serviceId={service.id}
             title={service.title}
             description={service.description}
             duration={service.duration}
@@ -53,6 +54,12 @@ export default function ServicesPage() {
           />
         ))}
       </div>
+
+      <aside className="mt-10 rounded-3xl border border-amber-500/20 bg-amber-50/80 p-6 text-slate-800">
+        <h2 className="font-['Cinzel'] text-2xl font-semibold">{copy.common.feesTitle}</h2>
+        <p className="mt-3 leading-7">{copy.common.feesText}</p>
+        <p className="mt-2 text-sm leading-7 text-slate-600">{copy.common.separateCosts}</p>
+      </aside>
 
       <div className="mt-14 rounded-3xl border border-amber-500/20 bg-gradient-to-r from-amber-500/10 to-slate-900 p-8 text-center">
         <p className="font-['Cinzel'] text-3xl text-slate-900">{copy.services.ctaTitle}</p>

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 
 type ServiceCardProps = {
+  serviceId: "astrology" | "vastu" | "palmistry" | "marriage" | "homam";
   title: string;
   description: string;
   duration: string;
@@ -15,6 +16,7 @@ type ServiceCardProps = {
 };
 
 export function ServiceCard({
+  serviceId,
   title,
   description,
   duration,
@@ -53,7 +55,7 @@ export function ServiceCard({
       </div>
 
       <Link
-        href={`/contact?service=${encodeURIComponent(title)}`}
+        href={`/contact?service=${serviceId}`}
         className="mt-6 inline-flex items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-200 transition hover:border-amber-500 hover:bg-amber-500 hover:text-slate-950"
       >
         {ctaLabel}
