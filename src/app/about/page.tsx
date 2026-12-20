@@ -1,15 +1,53 @@
 "use client";
 
-import { ExternalLink, PlayCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, PlayCircle, X } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
 import { translations } from "@/data/translations";
 import { useLanguage } from "@/components/language-context";
 
+const galleryPhotos = [
+  "guruji-traditional-prayer-attire.jpg",
+  "guruji-portrait-introduction.jpg",
+  "guruji-traditional-prayer-practice.jpg",
+  "guruji-homam-puja-preparation.jpg",
+  "guruji-sacred-lamp-prayer.jpg",
+  "guruji-worship-reflection.jpg",
+  "guruji-personal-interaction.jpg",
+  "guruji-at-consultation-location.jpg",
+];
+
 export default function AboutPage() {
   const { language } = useLanguage();
   const copy = translations[language];
+  const [activePhoto, setActivePhoto] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (activePhoto === null) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActivePhoto(null);
+      if (event.key === "ArrowLeft") {
+        setActivePhoto((current) =>
+          current === null ? null : (current - 1 + galleryPhotos.length) % galleryPhotos.length,
+        );
+      }
+      if (event.key === "ArrowRight") {
+        setActivePhoto((current) =>
+          current === null ? null : (current + 1) % galleryPhotos.length,
+        );
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activePhoto]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-10">
@@ -76,6 +114,41 @@ export default function AboutPage() {
           </a>
         </div>
       </motion.section>
+
+      <section className="mt-10 rounded-3xl border border-amber-500/20 bg-white/75 p-6 sm:p-8">
+        <div className="mb-6 max-w-3xl">
+          <h2 className="font-['Cinzel'] text-3xl text-slate-900">
+            {copy.about.galleryTitle}
+          </h2>
+          <p className="mt-3 text-base leading-7 text-slate-700">
+            {copy.about.galleryIntro}
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {galleryPhotos.map((photo, index) => (
+            <button
+              type="button"
+              key={photo}
+              onClick={() => setActivePhoto(index)}
+              className="group overflow-hidden rounded-2xl border border-amber-500/20 bg-slate-900 text-left shadow-sm transition hover:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+              aria-label={`Open image: ${copy.about.galleryCaptions[index]}`}
+            >
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Image
+                  src={`/guruji-gallery/${photo}`}
+                  alt={copy.about.galleryCaptions[index]}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  className="object-cover transition duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <p className="min-h-14 px-3 py-3 text-xs leading-5 text-slate-200">
+                {copy.about.galleryCaptions[index]}
+              </p>
+            </button>
+          ))}
+        </div>
+      </section>
 
       <section className="mt-10 rounded-3xl border border-amber-500/20 bg-gradient-to-br from-amber-50/90 to-white p-6 sm:p-8">
         <h2 className="font-['Cinzel'] text-3xl text-slate-900">
@@ -209,6 +282,58 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      {activePhoto !== null ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={copy.about.galleryCaptions[activePhoto]}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setActivePhoto(null);
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setActivePhoto(null)}
+            className="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-slate-950/70 text-white transition hover:bg-amber-500 hover:text-slate-950"
+            aria-label="Close image"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setActivePhoto((current) => current === null ? null : (current - 1 + galleryPhotos.length) % galleryPhotos.length)}
+            className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/70 text-white transition hover:bg-amber-500 hover:text-slate-950 sm:left-6"
+            aria-label="Previous image"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          <div className="mx-auto flex max-h-[88vh] w-full max-w-5xl flex-col items-center">
+            <div className="relative h-[72vh] w-full">
+              <Image
+                src={`/guruji-gallery/${galleryPhotos[activePhoto]}`}
+                alt={copy.about.galleryCaptions[activePhoto]}
+                fill
+                sizes="100vw"
+                className="object-contain"
+                priority
+              />
+            </div>
+            <p className="mt-3 rounded-full bg-slate-950/75 px-4 py-2 text-center text-sm text-white">
+              {copy.about.galleryCaptions[activePhoto]}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActivePhoto((current) => current === null ? null : (current + 1) % galleryPhotos.length)}
+            className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/70 text-white transition hover:bg-amber-500 hover:text-slate-950 sm:right-6"
+            aria-label="Next image"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

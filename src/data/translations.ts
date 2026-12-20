@@ -131,6 +131,9 @@ type TranslationFile = {
     youtubeChannelDescription: string;
     youtubeSubscribe: string;
     videos: Array<{ title: string; description: string; url: string }>;
+    galleryTitle: string;
+    galleryIntro: string;
+    galleryCaptions: string[];
   };
   contact: {
     heading: string;
@@ -509,6 +512,19 @@ export const translations: Record<Language, TranslationFile> = {
         "Sri Vinjamuri Rajendra Prasad garu leads Sri Sudarshan Vastu Jyothishalayam in Rajavolu village, Bapatla district. The practice offers consultations in Vedic astrology, Vastu, palmistry, muhurtham, and marriage matching.",
       bioTwo:
         "Some consultations are available by phone or video, and some may be arranged in person. Please contact Guruji to confirm the suitable format and preferred consultation language before booking. Guidance is based on traditional practice and does not guarantee a particular outcome.",
+      galleryTitle: "In Worship and Practice",
+      galleryIntro:
+        "A glimpse of Guruji in his traditional surroundings, during prayer and ritual practice, and in personal moments at the consultation location.",
+      galleryCaptions: [
+        "Guruji in traditional prayer attire",
+        "Portrait and personal introduction",
+        "During traditional prayer practice",
+        "Performing a homam or puja preparation",
+        "Offering a prayer with a sacred lamp",
+        "Moment of worship and reflection",
+        "Speaking during a personal interaction",
+        "At the consultation location",
+      ],
       legacyTitle: "Legacy & Specialisation",
       practicalDetailsTitle: "Before you book",
       practicalDetails: [
@@ -936,7 +952,7 @@ export const translations: Record<Language, TranslationFile> = {
           name: "నవరత్నాలు",
           category: "gemstones",
           description:
-            "రత్నం ఎంచుకునే ముందు వ్యక్తిగత సంప్రదింపు తీసుకోండి. ఇవి సంప్రదాయ సూచనలు మాత్రమే; నిర్దిష్ట ఫలితానికి హామీ కాదు.",
+            "రత్నం ఎంచుకునే ముందు వ్యక్తిగత సంప్రదింపు తీసుకోండి. ఇవి సంప్రదాయ సూచనలు మాత్రమే; నిర్దిష్ట ఫలితానికి హామీ లేదు.",
         },
         {
           name: "రుద్రాక్ష మాల",
@@ -986,6 +1002,19 @@ export const translations: Record<Language, TranslationFile> = {
         "శ్రీ వింజమూరి రాజేంద్ర ప్రసాద్ గారు బాపట్ల జిల్లాలోని రాజవోలు గ్రామంలో శ్రీ సుదర్శన వాస్తు జ్యోతిషాలయాన్ని నిర్వహిస్తున్నారు. వేద జ్యోతిష్యం, వాస్తు, హస్తసాముద్రికం, ముహూర్తం మరియు వివాహ పొంతనపై సంప్రదింపులు అందిస్తారు.",
       bioTwo:
         "కొన్ని సంప్రదింపులు ఫోన్ లేదా వీడియో ద్వారా అందుబాటులో ఉంటాయి; కొన్ని సందర్భాల్లో ప్రత్యక్షంగా కలిసే ఏర్పాట్లు చేయవచ్చు. బుక్ చేసుకునే ముందు మీ అవసరానికి సరిపోయే విధానం మరియు సంప్రదింపు భాషను గురువుగారితో నిర్ధారించుకోండి. సూచనలు సంప్రదాయ పద్ధతుల ఆధారంగా ఉంటాయి; నిర్దిష్ట ఫలితానికి హామీ ఇవ్వవు.",
+      galleryTitle: "పూజ మరియు సంప్రదింపు క్షణాలు",
+      galleryIntro:
+        "గురువుగారు సంప్రదాయ దుస్తులు ధరించి పూజ, ఆచారం మరియు సంప్రదింపు స్థలంలో ఉన్న సందర్భాల చిన్న చిత్రసంపుటి.",
+      galleryCaptions: [
+        "సంప్రదాయ దుస్తుల్లో గురువుగారు",
+        "వ్యక్తిగత పరిచయం సందర్భంగా",
+        "సంప్రదాయ పూజా సందర్భంలో",
+        "హోమం లేదా పూజా ఏర్పాట్లలో",
+        "దీపంతో ఆరాధన చేస్తున్న క్షణం",
+        "పూజా మరియు ధ్యాన సందర్భంలో",
+        "వ్యక్తిగత చర్చిస్తున్న సందర్భం",
+        "సంప్రదింపు స్థలంలో",
+      ],
       legacyTitle: "వారసత్వం & నిపుణత",
       practicalDetailsTitle: "బుక్ చేసుకునే ముందు తెలుసుకోండి",
       practicalDetails: [
