@@ -12,44 +12,57 @@ export default function AboutPage() {
   const copy = translations[language];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-10">
       <motion.section
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45 }}
-        className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]"
+        className="grid items-start gap-6 lg:grid-cols-[1.55fr_0.45fr]"
       >
-        <div>
-          <div className="mb-5 flex justify-center lg:justify-start">
-            <div className="relative w-full max-w-[280px] overflow-hidden rounded-[1.5rem] border border-amber-500/25 bg-slate-950 p-2 shadow-[0_20px_45px_rgba(15,23,42,0.18)]">
+        <div className="grid items-start gap-6 md:grid-cols-[250px_1fr]">
+          <div className="mx-auto w-full max-w-[250px]">
+            <div className="relative overflow-hidden rounded-[1.5rem] border border-amber-500/25 bg-slate-950 p-2 shadow-[0_20px_45px_rgba(15,23,42,0.18)]">
               <Image
                 src="/guruji.jpg"
                 alt="Sri Vinjamuri Rajendra Prasad garu"
                 width={900}
                 height={1050}
                 priority
-                className="h-[280px] w-full rounded-[1.15rem] object-cover object-top sm:h-[300px]"
-                sizes="(max-width: 1024px) 100vw, 360px"
+                className="h-[270px] w-full rounded-[1.15rem] object-cover object-top"
+                sizes="(max-width: 768px) 250px, 250px"
               />
-              <div className="absolute inset-x-2 bottom-2 rounded-b-[1.5rem] bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent px-4 pb-3 pt-10 text-center">
-                <p className="font-['Cinzel'] text-sm font-semibold text-amber-200">
+              <div className="absolute inset-x-2 bottom-2 rounded-b-[1.5rem] bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent px-3 pb-3 pt-10 text-center">
+                <p className="font-['Cinzel'] text-xs font-semibold text-amber-200">
                   Sri Vinjamuri Rajendra Prasad Garu
                 </p>
               </div>
             </div>
           </div>
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-xs uppercase tracking-[0.2em] text-amber-700">
-            <PlayCircle className="h-3.5 w-3.5" />
-            {copy.about.eyebrow}
-          </p>
-          <h1 className="font-['Cinzel'] text-4xl text-slate-900 sm:text-5xl">{copy.about.heading}</h1>
-          <p className="mt-5 text-lg leading-8 text-slate-700">{copy.about.intro}</p>
-          <p className="mt-5 text-base leading-8 text-slate-700">{copy.about.bioOne}</p>
-          <p className="mt-4 text-base leading-8 text-slate-700">{copy.about.bioTwo}</p>
+
+          <div>
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-xs uppercase tracking-[0.2em] text-amber-700">
+              <PlayCircle className="h-3.5 w-3.5" />
+              {copy.about.eyebrow}
+            </p>
+            <h1 className="font-['Cinzel'] text-3xl text-slate-900 sm:text-4xl">
+              {copy.about.heading}
+            </h1>
+            <p className="mt-4 text-base leading-7 text-slate-700">
+              {copy.about.intro}
+            </p>
+            <p className="mt-4 text-sm leading-7 text-slate-700">
+              {copy.about.bioOne}
+            </p>
+            <p className="mt-3 text-sm leading-7 text-slate-700">
+              {copy.about.bioTwo}
+            </p>
+          </div>
         </div>
 
-        <div className="rounded-3xl border border-amber-500/20 bg-gradient-to-br from-slate-900 to-slate-950 p-8 lg:self-start lg:h-fit">
-          <p className="font-['Cinzel'] text-2xl text-amber-300">{copy.about.legacyTitle}</p>
+        <div className="rounded-3xl border border-amber-500/20 bg-gradient-to-br from-slate-900 to-slate-950 p-6 lg:self-start lg:h-fit">
+          <p className="font-['Cinzel'] text-2xl text-amber-300">
+            {copy.about.legacyTitle}
+          </p>
           <ul className="mt-6 space-y-4 text-slate-300">
             {copy.about.legacyList.map((item) => (
               <li key={item}>• {item}</li>
@@ -57,20 +70,51 @@ export default function AboutPage() {
           </ul>
           <a
             href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-200 transition hover:bg-amber-500 hover:text-slate-950"
+            className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-950/30 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
           >
             {copy.about.bookSession} <ExternalLink className="h-4 w-4" />
           </a>
         </div>
       </motion.section>
 
+      <section className="mt-10 rounded-3xl border border-amber-500/20 bg-gradient-to-br from-amber-50/90 to-white p-6 sm:p-8">
+        <h2 className="font-['Cinzel'] text-3xl text-slate-900">
+          {copy.about.vastuRealityTitle}
+        </h2>
+        <p className="mt-4 max-w-4xl text-base leading-8 text-slate-700">
+          {copy.about.vastuRealityIntro}
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {copy.about.vastuRealityPoints.map((point) => (
+            <article
+              key={point.title}
+              className="rounded-2xl border border-amber-500/20 bg-white/80 p-5 shadow-sm"
+            >
+              <h3 className="font-['Cinzel'] text-xl font-semibold text-slate-900">
+                {point.title}
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-slate-700">
+                {point.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="mt-10 rounded-3xl border border-amber-500/20 bg-slate-900/70 p-6 sm:p-8">
-        <h2 className="font-['Cinzel'] text-2xl text-amber-200">{copy.about.practicalDetailsTitle}</h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <h2 className="font-['Cinzel'] text-2xl text-amber-200">
+          {copy.about.practicalDetailsTitle}
+        </h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
           {copy.about.practicalDetails.map((detail) => (
-            <article key={detail.title} className="rounded-2xl border border-slate-700 bg-slate-950/60 p-5">
+            <article
+              key={detail.title}
+              className="rounded-2xl border border-slate-700 bg-slate-950/60 p-5"
+            >
               <h3 className="font-semibold text-white">{detail.title}</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-300">{detail.description}</p>
+              <p className="mt-2 text-sm leading-7 text-slate-300">
+                {detail.description}
+              </p>
             </article>
           ))}
         </div>
@@ -103,9 +147,15 @@ export default function AboutPage() {
             </div>
           </a>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">YouTube</p>
-            <h2 className="mt-2 font-['Cinzel'] text-3xl text-white">{copy.about.youtubeChannelTitle}</h2>
-            <p className="mt-4 text-sm leading-7 text-slate-300">{copy.about.youtubeChannelDescription}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">
+              YouTube
+            </p>
+            <h2 className="mt-2 font-['Cinzel'] text-3xl text-white">
+              {copy.about.youtubeChannelTitle}
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-slate-300">
+              {copy.about.youtubeChannelDescription}
+            </p>
             <a
               href="https://www.youtube.com/@SudarshanBhaktivlogs"
               target="_blank"
@@ -121,14 +171,21 @@ export default function AboutPage() {
 
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-amber-700">{copy.about.videoSectionLabel}</p>
-            <h2 className="mt-2 font-['Cinzel'] text-3xl text-slate-900">{copy.about.videoSectionTitle}</h2>
+            <p className="text-xs uppercase tracking-[0.2em] text-amber-700">
+              {copy.about.videoSectionLabel}
+            </p>
+            <h2 className="mt-2 font-['Cinzel'] text-3xl text-slate-900">
+              {copy.about.videoSectionTitle}
+            </h2>
           </div>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {copy.about.videos.map((video) => (
-            <div key={video.title} className="overflow-hidden rounded-3xl border border-amber-500/20 bg-slate-900/70">
+            <div
+              key={video.title}
+              className="overflow-hidden rounded-3xl border border-amber-500/20 bg-slate-900/70"
+            >
               <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
                 <iframe
                   src={video.url}
@@ -141,8 +198,12 @@ export default function AboutPage() {
                 />
               </div>
               <div className="p-4">
-                <h3 className="font-['Cinzel'] text-xl text-white">{video.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-300">{video.description}</p>
+                <h3 className="font-['Cinzel'] text-xl text-white">
+                  {video.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-300">
+                  {video.description}
+                </p>
               </div>
             </div>
           ))}

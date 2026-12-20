@@ -120,6 +120,9 @@ type TranslationFile = {
     legacyList: string[];
     practicalDetailsTitle: string;
     practicalDetails: Array<{ title: string; description: string }>;
+    vastuRealityTitle: string;
+    vastuRealityIntro: string;
+    vastuRealityPoints: Array<{ title: string; description: string }>;
     bookSession: string;
     videoSectionLabel: string;
     videoSectionTitle: string;
@@ -522,6 +525,27 @@ export const translations: Record<Language, TranslationFile> = {
           description: "Please tell us your preferred language when you contact us and confirm availability for your appointment.",
         },
       ],
+      vastuRealityTitle: "Guruji's practical view of Vastu",
+      vastuRealityIntro:
+        "Sri Vinjamuri Rajendra Prasad garu considers Vastu Shastra and birth details as practical tools for understanding an individual's circumstances. A site or house is reviewed with the family, property, and the owner's needs rather than as a one-size-fits-all prescription.",
+      vastuRealityPoints: [
+        {
+          title: "Horoscope and marriage guidance",
+          description: "Where relevant, birth-lagna and nakshatra details may be reviewed for dosha considerations, including Kuja dosha and possible Pitra dosha. If a dosha is identified, any suggested remedies or next steps are explained as traditional guidance, not as a guarantee.",
+        },
+        {
+          title: "Choosing a suitable home",
+          description: "For a new home or property, direction, plot, layout, family needs, and practical use of the available space should be considered. The purpose is to recommend what is suitable for the owner and to improve comfort and everyday living.",
+        },
+        {
+          title: "New construction in a new place",
+          description: "Construction should begin only after considering the location, village or town, the owner's birth and house-related details, and the advice of a knowledgeable Vastu practitioner. Guidance is especially useful when family traditions or previous experience are not available.",
+        },
+        {
+          title: "Honest, practical decisions",
+          description: "The aim is to help families work, earn, plan for the future, and make decisions calmly. Vastu suggestions should be practical and proportionate; they should never create fear or pressure anyone to purchase a puja, gemstone, yantra, or ritual.",
+        },
+      ],
       legacyList: [
         "Vedic Astrology and Horoscope Consultation",
         "Vastu Shastra for homes, offices, and commercial spaces",
@@ -899,7 +923,7 @@ export const translations: Record<Language, TranslationFile> = {
       eyebrow: "పవిత్ర ఉపాయాలు",
       heading: "వాస్తు & ఉపాయాలు",
       intro:
-        "శ్రీ సుదర్శన వాస్తు జ్యోతిశాలయంలో చర్చించే సంప్రదాయ ఉపాయాలు—రత్నాలు, రుద్రాక్షలు, యంత్రాలు మరియు హోమాల గురించి తెలుసుకోండి. కొనుగోలు చేయమని ఒత్తిడి చేయకుండా, మీ అవసరాన్ని చర్చించిన తర్వాతే ఏ సూచనైనా తీసుకోవాలి. నిర్ణయం తీసుకునే ముందు వస్తువు లేదా ఆచారం వివరాలు, ప్రస్తుతం లభ్యత, మొత్తం ఖర్చు గురించి గురువుగారిని అడగండి. ఆధ్యాత్మిక సూచనలు లేదా ఉపాయాలు నిర్దిష్ట ఫలితానికి హామీ ఇవ్వవు.",
+        "శ్రీ సుదర్శన వాస్తు జ్యోతిషాలయంలో చర్చించే సంప్రదాయ ఉపాయాలు—రత్నాలు, రుద్రాక్షలు, యంత్రాలు మరియు హోమాల గురించి తెలుసుకోండి. కొనుగోలు చేయమని ఒత్తిడి చేయకుండా, మీ అవసరాన్ని చర్చించిన తర్వాతే ఏ సూచనైనా తీసుకోవాలి. నిర్ణయం తీసుకునే ముందు వస్తువు లేదా ఆచారం వివరాలు, ప్రస్తుతం లభ్యత, మొత్తం ఖర్చు గురించి గురువుగారిని అడగండి. ఆధ్యాత్మిక సూచనలు లేదా ఉపాయాలు నిర్దిష్ట ఫలితానికి హామీ ఇవ్వవు.",
       categories: [
         { id: "all", label: "అన్నీ" },
         { id: "gemstones", label: "నవరత్నాలు" },
@@ -957,9 +981,9 @@ export const translations: Record<Language, TranslationFile> = {
       eyebrow: "ఆధ్యాత్మిక వారసత్వం",
       heading: "గురువుగూర్చి",
       intro:
-        "శ్రీ సుదర్శన వాస్తు జ్యోతిశాలయం ఆంధ్రప్రదేశ్‌లోని బాపట్ల జిల్లా, రాజవోలు గ్రామంలో ఉంది. ఈ పేజీలో అందించే సంప్రదింపుల రకాలు, చిరునామా మరియు సంప్రదించే మార్గాల వివరాలు ఉన్నాయి. గురువుగారి గురువులు, శిక్షణ లేదా అనుభవ సంవత్సరాల గురించి ఖచ్చితమైన సమాచారం కోసం ఆయనను నేరుగా అడగండి.",
+        "శ్రీ సుదర్శన వాస్తు జ్యోతిషాలయం ఆంధ్రప్రదేశ్‌లోని బాపట్ల జిల్లా, రాజవోలు గ్రామంలో ఉంది. ఈ పేజీలో అందించే సంప్రదింపుల రకాలు, చిరునామా మరియు సంప్రదించే మార్గాల వివరాలు ఉన్నాయి. గురువుగారి గురువులు, శిక్షణ లేదా అనుభవ సంవత్సరాల గురించి ఖచ్చితమైన సమాచారం కోసం ఆయనను నేరుగా అడగండి.",
       bioOne:
-        "శ్రీ వింజమూరి రాజేంద్ర ప్రసాద్ గారు బాపట్ల జిల్లాలోని రాజవోలు గ్రామంలో శ్రీ సుదర్శన వాస్తు జ్యోతిశాలయాన్ని నిర్వహిస్తున్నారు. వేద జ్యోతిష్యం, వాస్తు, హస్తసాముద్రికం, ముహూర్తం మరియు వివాహ పొంతనపై సంప్రదింపులు అందిస్తారు.",
+        "శ్రీ వింజమూరి రాజేంద్ర ప్రసాద్ గారు బాపట్ల జిల్లాలోని రాజవోలు గ్రామంలో శ్రీ సుదర్శన వాస్తు జ్యోతిషాలయాన్ని నిర్వహిస్తున్నారు. వేద జ్యోతిష్యం, వాస్తు, హస్తసాముద్రికం, ముహూర్తం మరియు వివాహ పొంతనపై సంప్రదింపులు అందిస్తారు.",
       bioTwo:
         "కొన్ని సంప్రదింపులు ఫోన్ లేదా వీడియో ద్వారా అందుబాటులో ఉంటాయి; కొన్ని సందర్భాల్లో ప్రత్యక్షంగా కలిసే ఏర్పాట్లు చేయవచ్చు. బుక్ చేసుకునే ముందు మీ అవసరానికి సరిపోయే విధానం మరియు సంప్రదింపు భాషను గురువుగారితో నిర్ధారించుకోండి. సూచనలు సంప్రదాయ పద్ధతుల ఆధారంగా ఉంటాయి; నిర్దిష్ట ఫలితానికి హామీ ఇవ్వవు.",
       legacyTitle: "వారసత్వం & నిపుణత",
@@ -976,6 +1000,27 @@ export const translations: Record<Language, TranslationFile> = {
         {
           title: "సంప్రదింపు భాష",
           description: "మీకు అనువైన భాషను సంప్రదించే సమయంలో తెలియజేసి, మీ అపాయింట్‌మెంట్‌కు అది అందుబాటులో ఉందో నిర్ధారించుకోండి.",
+        },
+      ],
+      vastuRealityTitle: "గురువుగారి వాస్తు దృక్పథం",
+      vastuRealityIntro:
+        "శ్రీ వింజమూరి రాజేంద్ర ప్రసాద్ గారు వాస్తు శాస్త్రం మరియు జన్మ వివరాలను వ్యక్తి పరిస్థితిని అర్థం చేసుకోవడానికి ఆచరణాత్మక మార్గదర్శకాలుగా భావిస్తారు. ఇంటి లేదా స్థలం ఎంపికను కుటుంబ అవసరాలు, ఆస్తి పరిస్థితులు మరియు యజమాని ప్రవృత్తులను దృష్టిలో ఉంచుకుని చర్చిస్తారు.",
+      vastuRealityPoints: [
+        {
+          title: "జాతకం మరియు వివాహ మార్గదర్శకం",
+          description: "అవసరమైతే జన్మ లగ్నం, నక్షత్రం మరియు దోషాలను పరిశీలించి కుజ దోషం, పితృ దోషం వంటి విషయాలను వివరిస్తారు. దోషం గుర్తించిన సందర్భంలో శాంతి లేదా తదుపరి మార్గాల గురించి సంప్రదాయ సలహాగా వివరిస్తారు; నిర్దిష్ట ఫలితానికి హామీ ఇవ్వరు.",
+        },
+        {
+          title: "ఉచితమైన నివాస స్థలం",
+          description: "కొత్త ఇల్లు లేదా స్థలం ఎంచుకునేటప్పుడు దిశ, మైదానం, గృహ ఏర్పాట్లు, కుటుంబ అవసరాలు మరియు స్థలం వాడుకను పరిశీలిస్తారు. లక్ష్యం యజమానికి అనుకూలమైన సలహా ఇవ్వడం మరియు రోజువారీ జీవితం మరింత సౌకర్యంగా ఉండే మార్గం చెప్పడం.",
+        },
+        {
+          title: "క్రొత్తగా ఇల్లు నిర్మించేటప్పుడు",
+          description: "ఇల్లు నిర్మించే ప్రాంతం, గ్రామం లేదా పట్టణం, యజమాని వివరాలు మరియు అనుభవజ్ఞులైన వాస్తు మార్గదర్శకుడి సలహాలను దృష్టిలో ఉంచుకుని నిర్మాణం ముందుకు సాగించాలి. కుటుంబ పూర్వాచారం లేదా గత అనుభవం లేనప్పుడు ఈ మార్గదర్శకం ఉపయోగపడుతుంది.",
+        },
+        {
+          title: "నిజాయితీగల ఆచరణాత్మక నిర్ణయాలు",
+          description: "ఉద్దేశం కుటుంబాల జీవనం, ఆదాయం, భవిష్యత్ ప్రణాళికలు మరియు నిర్ణయాలను ప్రశాంతంగా తీసుకోవడంలో సహాయం చేయడం. వాస్తు సలహాలు ఆచరణీయంగా, అవసరానికే పరిమితంగా ఉండాలి. భయం కలిగించడం లేదా పూజ, రత్నం, యంత్రం లేదా ప్రత్యేక వస్తువును కొనమని బలవంతం చేయకూడదు.",
         },
       ],
       legacyList: [
